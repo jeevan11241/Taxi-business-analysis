@@ -253,10 +253,10 @@ function createTripRow(trip) {
         <td class="profit-cell ${profitClass}">${formatCurrency(profit)}</td>
         <td>
             <div class="action-buttons">
-                <button class="btn-action btn-edit" onclick="openEditModal(${trip.id})" title="Edit">
+                <button class="btn-action btn-edit" onclick="openEditModal('${trip.id}')" title="Edit">
                     ✏️
                 </button>
-                <button class="btn-action btn-delete" onclick="confirmDelete(${trip.id})" title="Delete">
+                <button class="btn-action btn-delete" onclick="confirmDelete('${trip.id}')" title="Delete">
                     🗑️
                 </button>
             </div>
