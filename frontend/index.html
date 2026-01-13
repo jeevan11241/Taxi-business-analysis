@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAMMA TAXI</title>
+    <meta name="description"
+        content="NAMMA TAXI - Track trips, calculate costs, and monitor profits for your taxi business">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🚕</span>
+                    <h1>NAMMA TAXI</h1>
+                </div>
+                <p class="tagline">Track trips, manage costs, maximize profits</p>
+            </div>
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Statistics Cards -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card stat-trips">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-trips">0</span>
+                            <span class="stat-label">Total Trips</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-revenue">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-revenue">₹0</span>
+                            <span class="stat-label">Total Revenue</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-fuel">
+                        <div class="stat-icon">⛽</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-fuel">₹0</span>
+                            <span class="stat-label">Fuel Costs</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-profit">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="total-profit">₹0</span>
+                            <span class="stat-label">Total Profit</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Trip Form -->
+            <section class="form-section">
+                <div class="section-header">
+                    <h2>Add New Trip</h2>
+                    <span class="section-icon">✨</span>
+                </div>
+                <form id="trip-form" class="trip-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="customer_name">Customer Name</label>
+                            <input type="text" id="customer_name" name="customer_name" placeholder="Enter customer name"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pickup_location">Pickup Location</label>
+                            <input type="text" id="pickup_location" name="pickup_location"
+                                placeholder="Where to pick up?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="drop_location">Drop Location</label>
+                            <input type="text" id="drop_location" name="drop_location" placeholder="Where to drop?"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="distance_km">Distance (km)</label>
+                            <input type="number" id="distance_km" name="distance_km" placeholder="0.0" step="0.1"
+                                min="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cost_per_km">Cost per km (₹)</label>
+                            <input type="number" id="cost_per_km" name="cost_per_km" placeholder="15.00" step="0.5"
+                                min="0.5" value="15" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fuel_cost">Fuel Cost (₹)</label>
+                            <input type="number" id="fuel_cost" name="fuel_cost" placeholder="0.00" step="0.5" min="0"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Live Calculation Preview -->
+                    <div class="calculation-preview">
+                        <div class="calc-item">
+                            <span class="calc-label">Total Cost:</span>
+                            <span class="calc-value" id="preview-total">₹0.00</span>
+                        </div>
+                        <div class="calc-item">
+                            <span class="calc-label">Estimated Profit:</span>
+                            <span class="calc-value profit-positive" id="preview-profit">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submit-btn">
+                        <span class="btn-icon">➕</span>
+                        <span class="btn-text">Add Trip</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Trips Table -->
+            <section class="table-section">
+                <div class="section-header">
+                    <h2>Trip History</h2>
+                    <span class="section-icon">📋</span>
+                </div>
+                <div class="table-container">
+                    <table class="trips-table" id="trips-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Route</th>
+                                <th>Distance</th>
+                                <th>Rate/km</th>
+                                <th>Total</th>
+                                <th>Fuel</th>
+                                <th>Profit</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trips-tbody">
+                            <!-- Trips will be loaded here dynamically -->
+                        </tbody>
+                    </table>
+                    <div class="empty-state" id="empty-state">
+                        <span class="empty-icon">🚕</span>
+                        <p>No trips recorded yet. Add your first trip above!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>NAMMA TAXI - Made with ❤️ for local taxi businesses</p>
+        </footer>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Trip</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <form id="edit-form" class="trip-form">
+                <input type="hidden" id="edit-trip-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="edit_customer_name">Customer Name</label>
+                        <input type="text" id="edit_customer_name" name="customer_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_pickup_location">Pickup Location</label>
+                        <input type="text" id="edit_pickup_location" name="pickup_location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_drop_location">Drop Location</label>
+                        <input type="text" id="edit_drop_location" name="drop_location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_distance_km">Distance (km)</label>
+                        <input type="number" id="edit_distance_km" name="distance_km" step="0.1" min="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_cost_per_km">Cost per km (₹)</label>
+                        <input type="number" id="edit_cost_per_km" name="cost_per_km" step="0.5" min="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_fuel_cost">Fuel Cost (₹)</label>
+                        <input type="number" id="edit_fuel_cost" name="fuel_cost" step="0.5" min="0" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="btn-cancel">Cancel</button>
+                    <button type="submit" class="btn-submit">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon"></span>
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
