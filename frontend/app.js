@@ -18,11 +18,9 @@
 // Configuration
 // ============================================
 
-// Dynamically determine API URL
-// If running on localhost, use backend port 8000
-// If running in production (Vercel), use relative path /api
-const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-const API_BASE_URL = isLocal ? 'http://localhost:8000/api' : '/api';
+// Use relative path for API
+// This works for localhost, mobile network, and production automatically
+const API_BASE_URL = '/api';
 
 // ============================================
 // DOM Elements

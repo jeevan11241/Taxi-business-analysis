@@ -17,11 +17,14 @@ Then visit http://localhost:8000/docs to see the API documentation!
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from bson import ObjectId
 from bson.errors import InvalidId
 from datetime import datetime
 from typing import List
 from decimal import Decimal
+import os
 
 # Import our database
 from database import trips_collection, test_connection
@@ -82,18 +85,11 @@ def trip_helper(trip) -> dict:
     }
 
 
+
 # ============================================
 # API ENDPOINTS
 # ============================================
 
-@app.get("/")
-def read_root():
-    """Root endpoint - welcome message."""
-    return {
-        "message": "Welcome to Taxi Business API!",
-        "database": "MongoDB Atlas",
-        "docs": "Visit /docs for API documentation"
-    }
 
 
 @app.get("/api/trips")
@@ -238,6 +234,13 @@ def get_stats():
         "total_profit": round(stats["total_profit"], 2),
         "total_distance": round(stats["total_distance"], 2)
     }
+
+
+# Mount the frontend directory at the root
+# html=True means it will serve index.html automatically
+# This must be placed AFTER all other API routes
+frontend_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend")
+app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
 
 
 # ============================================
